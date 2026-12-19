@@ -1,0 +1,16 @@
+{
+  "name": "inboundflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "InboundFlow – inbound material tracking and production readiness (hackathon demo)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "seed": "npm run seed --prefix server",
+    "server": "npm start --prefix server",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently -n API,WEB -c green,yellow \"npm run server\" \"npm run client\"",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client"
+  },
+  "devDependencies": { "concurrently": "^9.0.1" }
+}
